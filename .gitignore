@@ -1,0 +1,20 @@
+# Secrets and local data. These normally live in ~/.voice-receptionist, outside
+# this folder; the rules below catch a copy that lands here by accident.
+credentials*.json
+client_secret*.json
+token*.json
+calendar.json
+.env
+.env.*
+*.db
+*.db-*
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+.DS_Store

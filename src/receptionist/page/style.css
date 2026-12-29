@@ -1,0 +1,85 @@
+/* A salon's appointment book. A booking is pencilled in when it is read back,
+   and inked when the caller says yes. */
+:root {
+  --glass: #d5e8ee;      /* the blue jar the combs stand in */
+  --glass-deep: #0a5f80;
+  --paper: #ffffff;
+  --rule: #c3d3d9;
+  --ink: #16233f;
+  --pencil: #5c6670;
+  --fern: #2c6a45;
+  --alarm: #a3282c;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(320px, 5fr);
+  height: 100dvh;
+  background: var(--glass);
+  color: var(--ink);
+  font: 17px/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+
+.call { display: flex; flex-direction: column; min-height: 0; padding: 32px 40px; }
+h1 { font-size: 17px; font-weight: 600; color: var(--glass-deep); }
+#status { font-size: 52px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+#problem {
+  margin-top: 12px; padding: 10px 14px; max-width: 60ch;
+  background: var(--paper); border-left: 4px solid var(--alarm);
+}
+#lines {
+  flex: 1; min-height: 0; overflow-y: auto; margin: 24px 0; padding: 0;
+  list-style: none; display: flex; flex-direction: column; gap: 14px;
+}
+#lines li { max-width: 46ch; overflow-wrap: anywhere; }
+#lines .salon { color: var(--ink); }
+#lines .caller {
+  align-self: flex-end; padding: 8px 16px;
+  background: var(--glass-deep); color: #fff; border-radius: 18px 18px 4px 18px;
+}
+button {
+  font: inherit; font-weight: 600; padding: 12px 28px; border: 0;
+  border-radius: 999px; background: var(--fern); color: #fff; cursor: pointer;
+}
+button.hang-up { background: var(--alarm); }
+button:hover { filter: brightness(1.12); }
+button:disabled { background: var(--pencil); cursor: default; filter: none; }
+:focus-visible { outline: 3px solid var(--glass-deep); outline-offset: 3px; }
+
+.diary {
+  display: flex; flex-direction: column; min-height: 0; overflow-y: auto;
+  padding: 32px 32px 40px; background: var(--paper);
+}
+h2 { font-size: 26px; font-weight: 600; line-height: 1.2; }
+#note { min-height: 3em; color: var(--pencil); }
+#book { position: relative; flex: 1; min-height: 560px; margin-top: 8px; }
+.hour { position: absolute; left: 0; right: 0; border-top: 1px solid var(--rule); }
+.hour span {
+  position: absolute; top: -0.75em; left: 0; padding-right: 10px;
+  background: var(--paper); color: var(--pencil);
+  font-size: 14px; font-variant-numeric: tabular-nums;
+}
+.entry {
+  position: absolute; left: 64px; right: 0; overflow: hidden;
+  padding: 3px 12px; border-radius: 3px;
+  font-size: 15px; line-height: 1.5; white-space: nowrap; text-overflow: ellipsis;
+  background: var(--glass); border: 1.5px solid transparent;
+}
+.entry time { margin-right: 10px; font-variant-numeric: tabular-nums; }
+.entry.waiting, .entry.unknown {
+  color: var(--pencil); background: var(--paper); border: 1.5px dashed var(--pencil);
+}
+.entry.booked { background: var(--ink); color: #fff; }
+
+@media (max-width: 800px) {
+  body { display: block; height: auto; }
+  .call { padding: 24px 20px; min-height: 70dvh; }
+  .diary { padding: 24px 20px; }
+  #status { font-size: 38px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entry.booked { animation: ink 700ms ease-out; }
+  @keyframes ink { from { background: var(--paper); color: var(--pencil); } }
+}

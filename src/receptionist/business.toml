@@ -1,0 +1,15 @@
+# An invented business. Change anything here; the code reads it at start-up.
+name = "Fern & Fade"
+timezone = "Europe/Berlin"
+opens = "09:00"
+closes = "17:00"
+open_days = ["Tue", "Wed", "Thu", "Fri", "Sat"]
+
+# Public holidays in Berlin in 2027 that fall on an open day.
+closed_dates = [2027-01-01, 2027-03-26, 2027-05-01, 2027-05-06, 2027-12-25]
+
+# Length in minutes. Each must be a multiple of 15.
+[services]
+trim = 30
+haircut = 45
+colour = 60
